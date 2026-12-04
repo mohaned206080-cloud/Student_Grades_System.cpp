@@ -28,7 +28,7 @@ class Student {
         }
         if (valid=true) {
             courses.push_back({course,grade});
-            cout<<"course: "<<course<<" added successfully"<<endl;
+            cout<<"course: \""<<course<<"\" added successfully"<<endl;
         }else {
             cout<<"course is already exist"<<endl;
         }
@@ -51,12 +51,12 @@ class Student {
     }
     void display() {
         double avarage = 0;
-        cout<<count<<"- Student: "<<name<<" Age: "<<age<<endl;
+        cout<<count<<"- Student: "<<name<<" |  Age: "<<age<<endl;
         if (courses.empty()) {
             cout<<" course: empty"<<endl;
         }else {
             for (int i = 0; i < courses.size(); i++) {
-                cout<<" "<<i+1<<". course:"<<courses[i].first<<" grade:"<<courses[i].second<<endl;
+                cout<<" "<<i+1<<". course: "<<courses[i].first<<" |  Grade:"<<courses[i].second<<endl;
                 avarage += courses[i].second;
             }
         }
@@ -88,8 +88,7 @@ class Studentmanager {
         string name;
         int age;
         cout<<"Enter name: ";
-        cin.ignore();
-        getline(cin,name);
+        getline(cin>>ws,name);
         cout<<endl;
         cout<<"Enter age: ";
         cin>>age;
@@ -113,8 +112,7 @@ class Studentmanager {
     void removeStudent() {
         string name;
         cout<<"Enter name to remove: ";
-        cin.ignore();
-        getline(cin,name);
+        getline(cin>>ws,name);
         cout<<endl;
         bool valid = true;
         int studentindex = 0;
@@ -137,14 +135,12 @@ class Studentmanager {
         string name;
         int grade;
         cout<<"Enter student name: ";
-        cin.ignore();
-        getline(cin,name);
+        getline(cin>>ws,name);
         cout<<endl;
         for (int i = 0; i < students.size(); i++) {
             if (students[i].getName() == name) {
                 cout<<"Enter course name: ";
-                cin.ignore();
-                getline(cin,course);
+                getline(cin>>ws,course);
                 cout<<endl;
                 cout<<"Enter course grade: ";
                 cin>>grade;
@@ -159,13 +155,12 @@ class Studentmanager {
         string course;
         string name;
         cout<<"Enter Student name: ";
-        cin.ignore();
-        getline(cin,name);
+        getline(cin>>ws,name);
         cout<<endl;
         for (int i = 0; i < students.size(); i++) {
             if (students[i].getName() == name) {
                 cout<<"Enter course name to delete: ";
-                cin>>course;
+                getline(cin>>ws,course);
                 cout<<endl;
                 students[i].removecourse(course);
                 return;
