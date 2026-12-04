@@ -7,6 +7,9 @@ class Student {
     vector<pair<string,int>>courses;
     public:
     static int count;
+    static void resetcount() {
+        count = 1;
+    }
     Student(string name,int age) {
         this->name = name;
         this->age = age;
@@ -148,8 +151,9 @@ class Studentmanager {
                 students[i].addcourse(course,grade);
                 return;
             }
-            cout<<"student is not exist"<<endl;
+
         }
+        cout<<"student is not exist"<<endl;
     }
     void removeCourse() {
         string course;
@@ -165,12 +169,14 @@ class Studentmanager {
                 students[i].removecourse(course);
                 return;
             }else {
-                cout<<"student is not exist"<<endl;
+
                 return;
             }
+            cout<<"student is not exist"<<endl;
         }
     }
     void display() {
+        Student::resetcount();
         if (students.empty()) {
             cout<<"No students found"<<endl;
             return;
@@ -184,12 +190,12 @@ void menu() {
     Studentmanager s;
     bool valid = true;
     while (valid==true) {
-    cout<<"=== Student grade System ==="<<endl;
+    cout<<"=== Student Grade System ==="<<endl;
     cout<<"1. Add Student"<<endl;
     cout<<"2. Remove Student"<<endl;
     cout<<"3. Add Course"<<endl;
     cout<<"4. Remove Course"<<endl;
-    cout<<"5. Display Students"<<endl;
+    cout<<"5. Display Students and their reports"<<endl;
     cout<<"6. Exit"<<endl;
     cout<<"Enter your choice: ";
     int choice;
